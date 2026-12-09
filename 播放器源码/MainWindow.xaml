@@ -1,0 +1,864 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="本地音乐" Width="1120" Height="750" MinWidth="880" MinHeight="570"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
+        Background="{DynamicResource CanvasBase}" Foreground="{DynamicResource Text}" FontFamily="Microsoft YaHei UI, Segoe UI"
+        FontSize="13" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="42" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0"/>
+    </shell:WindowChrome.WindowChrome>
+    <Window.Resources>
+        <Geometry x:Key="Music">M 9,18 L 9,5 L 21,2 L 21,15 M 9,8 L 21,5 M 9,18 C 9,21.2 3,22.8 3,19.5 C 3,16.5 9,15 9,18 M 21,15 C 21,18.2 15,19.8 15,16.5 C 15,13.5 21,12 21,15</Geometry>
+        <Geometry x:Key="LibraryIcon">M 4,4 H 20 V 20 H 4 Z M 4,9 H 20 M 8,14 H 16 M 8,17 H 13</Geometry>
+        <Geometry x:Key="FolderIcon">M 3,6 H 9 L 11,8 H 21 V 19 H 3 Z</Geometry>
+        <Geometry x:Key="FolderChevron">M 6,9 L 12,15 L 18,9</Geometry>
+        <Geometry x:Key="ArtistIcon">M 16,8 A 4,4 0 1 1 8,8 A 4,4 0 1 1 16,8 M 4,20 C 4,13 20,13 20,20</Geometry>
+        <Geometry x:Key="RightChevron">M 9,5 L 16,12 L 9,19</Geometry>
+        <Geometry x:Key="Album">M 4,7 H 20 V 20 H 4 Z M 7,4 H 17 M 15,11 L 10,12 V 16 M 10,16 C 10,17.8 7,18 7,16.5 C 7,15 10,14.5 10,16</Geometry>
+        <Geometry x:Key="Heart">M 12,20 L 4,12 C 0,7 7,2 12,8 C 17,2 24,7 20,12 Z</Geometry>
+        <Geometry x:Key="SearchIcon">M 15,15 L 21,21 M 17,10 A 7,7 0 1 1 3,10 A 7,7 0 1 1 17,10</Geometry>
+        <Geometry x:Key="RefreshIcon">M 20,9 A 8,8 0 1 0 19,17 M 20,4 V 9 H 15</Geometry>
+        <Geometry x:Key="QueueIcon">M 3,6 H 21 M 3,12 H 21 M 3,18 H 13 M 18,16 L 22,19 L 18,22 Z</Geometry>
+        <Geometry x:Key="LyricIcon">M 4,5 H 20 V 16 H 11 L 7,20 V 16 H 4 Z M 8,9 H 16 M 8,12 H 14</Geometry>
+        <Geometry x:Key="NowPlayingIcon">M 3,5 H 21 V 19 H 3 Z M 10,8 L 16,12 L 10,16 Z</Geometry>
+        <Geometry x:Key="FullscreenIcon">M 4,9 V 4 H 9 M 15,4 H 20 V 9 M 20,15 V 20 H 15 M 9,20 H 4 V 15</Geometry>
+        <Geometry x:Key="ExitFullscreenIcon">M 4,9 H 9 V 4 M 15,4 V 9 H 20 M 20,15 H 15 V 20 M 9,20 V 15 H 4</Geometry>
+        <Geometry x:Key="BackIcon">M 19,12 H 5 M 11,6 L 5,12 L 11,18</Geometry>
+        <Geometry x:Key="EditIcon">M 5,16 L 16,5 L 20,9 L 9,20 L 4,21 Z M 14,7 L 18,11</Geometry>
+        <Geometry x:Key="Sun">M 16,12 A 4,4 0 1 1 8,12 A 4,4 0 1 1 16,12 M 12,2 V 5 M 12,19 V 22 M 2,12 H 5 M 19,12 H 22 M 5,5 L 7,7 M 17,17 L 19,19 M 5,19 L 7,17 M 17,7 L 19,5</Geometry>
+        <Geometry x:Key="Moon">M 19.5,15.1 A 8,8 0 1 1 8.9,4.5 A 8,8 0 0 0 19.5,15.1 Z</Geometry>
+        <Geometry x:Key="Speaker">M 4,9 H 8 L 13,5 V 19 L 8,15 H 4 Z M 16,9 Q 20,12 16,15 M 19,6 Q 25,12 19,18</Geometry>
+        <Geometry x:Key="MutedSpeaker">M 4,9 H 8 L 13,5 V 19 L 8,15 H 4 Z M 17,9 L 22,15 M 22,9 L 17,15</Geometry>
+        <Geometry x:Key="Previous">M 6,5 V 19 Z M 19,5 L 9,12 L 19,19 Z</Geometry>
+        <Geometry x:Key="Next">M 18,5 V 19 Z M 5,5 L 15,12 L 5,19 Z</Geometry>
+        <Geometry x:Key="PlayIcon">M 8,4 L 20,12 L 8,20 Z</Geometry>
+        <Geometry x:Key="PauseIcon">M 7,5 H 10 V 19 H 7 Z M 14,5 H 17 V 19 H 14 Z</Geometry>
+        <Geometry x:Key="Sequence">M 4,6 H 20 M 4,12 H 20 M 4,18 H 13 M 18,15 L 21,18 L 18,21</Geometry>
+        <Geometry x:Key="Shuffle">M 3,6 H 6 C 10,6 13,18 17,18 H 21 M 18,15 L 21,18 L 18,21 M 3,18 H 6 C 10,18 13,6 17,6 H 21 M 18,3 L 21,6 L 18,9</Geometry>
+        <Geometry x:Key="Repeat">M 4,10 V 8 Q 4,6 6,6 H 20 M 17,3 L 20,6 L 17,9 M 20,14 V 16 Q 20,18 18,18 H 4 M 7,15 L 4,18 L 7,21</Geometry>
+        <Geometry x:Key="RepeatOne">M 4,10 V 8 Q 4,6 6,6 H 20 M 17,3 L 20,6 L 17,9 M 20,14 V 16 Q 20,18 18,18 H 4 M 7,15 L 4,18 L 7,21 M 11,11 L 13,10 V 15</Geometry>
+        <Geometry x:Key="More">M 4,12 H 5 M 11.5,12 H 12.5 M 19,12 H 20</Geometry>
+        <Geometry x:Key="CloseIcon">M 6,6 L 18,18 M 18,6 L 6,18</Geometry>
+        <Geometry x:Key="MinimizeIcon">M 5,12 H 19</Geometry>
+        <Geometry x:Key="MaximizeIcon">M 6,6 H 18 V 18 H 6 Z</Geometry>
+        <Geometry x:Key="RestoreIcon">M 8,5 H 19 V 16 M 5,8 H 16 V 19 H 5 Z</Geometry>
+        <Style x:Key="Icon" TargetType="ContentControl">
+            <Setter Property="Width" Value="18"/>
+            <Setter Property="Height" Value="18"/>
+            <Setter Property="IsTabStop" Value="False"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContentControl">
+                        <Viewbox>
+                            <Grid Width="24" Height="24">
+                                <Path Data="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
+                                      Stroke="{TemplateBinding Foreground}" StrokeThickness="1.75"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                            </Grid>
+                        </Viewbox>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="SolidIcon" TargetType="ContentControl" BasedOn="{StaticResource Icon}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContentControl">
+                        <Viewbox>
+                            <Grid Width="24" Height="24">
+                                <Path Data="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
+                                      Fill="{TemplateBinding Foreground}" Stroke="{TemplateBinding Foreground}"
+                                      StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeLineJoin="Round"/>
+                            </Grid>
+                        </Viewbox>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="FlatButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" CornerRadius="7">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Surface" Property="Background" Value="{DynamicResource Hover}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Surface" Property="BorderBrush" Value="{DynamicResource Focus}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Surface" Property="Opacity" Value=".76"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Surface" Property="Opacity" Value=".38"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource FlatButton}">
+            <Setter Property="Background" Value="{DynamicResource Accent}"/>
+            <Setter Property="Foreground" Value="{DynamicResource OnAccent}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="15,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Surface" Property="Background" Value="{DynamicResource AccentHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Surface" Property="Background" Value="{DynamicResource AccentHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Surface" Property="Opacity" Value=".78"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Surface" Property="Opacity" Value=".35"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource FlatButton}">
+            <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Width" Value="34"/>
+        </Style>
+        <Style x:Key="FullscreenOverlayButton" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#D91C1D21"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="Height" Value="37"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Overlay" Background="{TemplateBinding Background}" CornerRadius="8"
+                                BorderThickness="1" BorderBrush="#80FFFFFF" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Overlay" Property="Background" Value="#FF33343A"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Overlay" Property="BorderBrush" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="JumpButton" TargetType="Button" BasedOn="{StaticResource FlatButton}">
+            <Setter Property="Height" Value="27"/>
+            <Setter Property="Width" Value="58"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+            <Setter Property="FontSize" Value="11"/>
+        </Style>
+        <Style x:Key="NavButton" TargetType="Button" BasedOn="{StaticResource FlatButton}">
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="Height" Value="43"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+        </Style>
+        <Style x:Key="ThemeChoice" TargetType="RadioButton">
+            <Setter Property="Height" Value="29"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Chip" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Chip" Property="Background" Value="{DynamicResource Hover}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Chip" Property="Background" Value="{DynamicResource AccentTint}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource AccentText}"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsChecked" Value="True"/>
+                                    <Condition Property="IsMouseOver" Value="True"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="Chip" Property="Background" Value="{DynamicResource AccentTintHover}"/>
+                            </MultiTrigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource Focus}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PlayerMenu" TargetType="ContextMenu">
+            <Setter Property="Background" Value="{DynamicResource Elevated}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+            <Setter Property="MinWidth" Value="143"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContextMenu">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Line}" BorderThickness="1"
+                                CornerRadius="8" Padding="4">
+                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PlayerMenuItem" TargetType="MenuItem">
+            <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="MenuItem">
+                        <Border x:Name="Surface" Background="Transparent" CornerRadius="5" Padding="9,6">
+                            <DockPanel>
+                                <TextBlock x:Name="SelectedCheck" DockPanel.Dock="Left" Text="✓" Width="18" Foreground="{DynamicResource AccentText}" Visibility="Collapsed"/>
+                                <ContentPresenter ContentSource="Header" RecognizesAccessKey="True"/>
+                            </DockPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Surface" Property="Background" Value="{DynamicResource Hover}"/>
+                            </Trigger>
+                            <Trigger Property="IsCheckable" Value="True">
+                                <Setter TargetName="SelectedCheck" Property="Visibility" Value="Hidden"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="SelectedCheck" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="TransportPlay" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Width" Value="44"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Disc" CornerRadius="22" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Disc" Property="Background" Value="{DynamicResource AccentHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Disc" Property="Background" Value="{DynamicResource AccentHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Disc" Property="Opacity" Value=".75"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Disc" Property="Opacity" Value=".35"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="SeekThumb" TargetType="Thumb">
+            <Setter Property="Width" Value="11"/>
+            <Setter Property="Height" Value="11"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Thumb">
+                        <Ellipse Fill="{DynamicResource Accent}"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="SliderButton" TargetType="RepeatButton">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RepeatButton">
+                        <Border Background="Transparent">
+                            <Border Height="4" VerticalAlignment="Center" CornerRadius="2" Background="{TemplateBinding Background}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="DarkSlider" TargetType="Slider">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="IsMoveToPointEnabled" Value="True"/>
+            <Setter Property="Height" Value="16"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Border Background="Transparent">
+                            <Track x:Name="PART_Track">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Style="{StaticResource SliderButton}" Background="{DynamicResource Accent}" Command="Slider.DecreaseLarge"/>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Style="{StaticResource SliderButton}" Background="{DynamicResource Line}" Command="Slider.IncreaseLarge"/>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb><Thumb Style="{StaticResource SeekThumb}"/></Track.Thumb>
+                            </Track>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width" Value="8"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Track x:Name="PART_Track" IsDirectionReversed="True">
+                            <Track.DecreaseRepeatButton><RepeatButton Opacity="0" Command="ScrollBar.PageUpCommand"/></Track.DecreaseRepeatButton>
+                            <Track.IncreaseRepeatButton><RepeatButton Opacity="0" Command="ScrollBar.PageDownCommand"/></Track.IncreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb>
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border CornerRadius="3" Background="{DynamicResource ScrollThumb}" Margin="2,1,1,1" MinHeight="22"/>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ListRow" TargetType="ListBoxItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Row" Background="{TemplateBinding Background}" CornerRadius="7" Margin="0,1">
+                            <ContentPresenter HorizontalAlignment="Stretch"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Row" Property="Background" Value="{DynamicResource Elevated}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Row" Property="Background" Value="{DynamicResource Hover}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <DataTemplate x:Key="TrackTemplate">
+            <Grid Height="48" Margin="12,0,10,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="32"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition x:Name="TrackArtistColumn" Width="154"/>
+                    <ColumnDefinition x:Name="TrackCategoryColumn" Width="100"/>
+                    <ColumnDefinition Width="55"/>
+                    <ColumnDefinition Width="68"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="TrackNumber" Text="{Binding Number}" Foreground="{DynamicResource Quiet}" VerticalAlignment="Center" FontSize="12"/>
+                <ContentControl x:Name="PlayingMark" Style="{StaticResource SolidIcon}" Content="{StaticResource PlayIcon}"
+                                Foreground="{DynamicResource AccentText}" Width="13" Height="13" HorizontalAlignment="Left" Visibility="Collapsed"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border x:Name="TrackTile" Background="{DynamicResource SingleTile}" Width="32" Height="32" CornerRadius="7" Margin="0,0,10,0">
+                        <ContentControl x:Name="TrackIcon" Style="{StaticResource Icon}" Content="{StaticResource Music}" Foreground="{DynamicResource SingleGlyph}" Width="15" Height="15"/>
+                    </Border>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="42,0,12,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="TrackTitle" Text="{Binding Title}" Foreground="{DynamicResource Text}" FontSize="14" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}"/>
+                    <TextBlock Text="{Binding Subtitle}" Foreground="{DynamicResource Quiet}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" FontSize="11">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Subtitle}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+                <Button x:Name="RowArtist" Grid.Column="2" Tag="artist" Style="{StaticResource FlatButton}" Height="30" Padding="5,0"
+                        Margin="-5,0,8,0" HorizontalContentAlignment="Stretch" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"
+                        ToolTip="编辑歌手" AutomationProperties.Name="编辑歌手">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="14"/></Grid.ColumnDefinitions>
+                        <TextBlock x:Name="ArtistName" Text="{Binding Artist}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                        <ContentControl Grid.Column="1" Style="{StaticResource Icon}" Content="{StaticResource EditIcon}" Width="11" Height="11"
+                                        Foreground="{DynamicResource Quiet}"/>
+                    </Grid>
+                </Button>
+                <TextBlock x:Name="CollectionArtist" Grid.Column="2" Text="{Binding Artist}" TextTrimming="CharacterEllipsis" Margin="0,0,10,0"
+                           Foreground="{DynamicResource Muted}" VerticalAlignment="Center" Visibility="Collapsed"/>
+                <TextBlock x:Name="TrackCategory" Grid.Column="3" Text="{Binding CategoryLabel}" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="4" Text="{Binding LengthLabel}" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" FontFamily="Segoe UI" HorizontalAlignment="Right"/>
+                <StackPanel Grid.Column="5" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button x:Name="RowFavorite" Tag="favorite" Style="{StaticResource IconButton}" Width="27" Height="28"
+                            ToolTip="收藏 / 取消收藏" AutomationProperties.Name="收藏 / 取消收藏">
+                        <ContentControl Style="{StaticResource Icon}" Content="{StaticResource Heart}" Width="15" Height="15"/>
+                    </Button>
+                    <Button Tag="menu" Style="{StaticResource IconButton}" Width="27" Height="28"
+                            ToolTip="歌曲操作" AutomationProperties.Name="歌曲操作">
+                        <ContentControl Style="{StaticResource Icon}" Content="{StaticResource More}" Width="15" Height="15"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="True">
+                    <Setter TargetName="TrackArtistColumn" Property="Width" Value="105"/>
+                    <Setter TargetName="TrackCategoryColumn" Property="Width" Value="0"/>
+                    <Setter TargetName="TrackCategory" Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsCollection}" Value="True">
+                    <Setter TargetName="TrackTile" Property="Background" Value="{DynamicResource CollectionTile}"/>
+                    <Setter TargetName="TrackIcon" Property="Foreground" Value="{DynamicResource CollectionGlyph}"/>
+                    <Setter TargetName="TrackIcon" Property="Content" Value="{StaticResource Album}"/>
+                    <Setter TargetName="RowArtist" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="CollectionArtist" Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Artist}" Value="">
+                    <Setter TargetName="ArtistName" Property="Text" Value="添加歌手"/>
+                    <Setter TargetName="ArtistName" Property="Foreground" Value="{DynamicResource Quiet}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                    <Setter TargetName="TrackTitle" Property="Foreground" Value="{DynamicResource AccentText}"/>
+                    <Setter TargetName="TrackNumber" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="PlayingMark" Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsFavorite}" Value="True">
+                    <Setter TargetName="RowFavorite" Property="Foreground" Value="{DynamicResource AccentText}"/>
+                    <Setter TargetName="RowFavorite" Property="Background" Value="{DynamicResource AccentTint}"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+        <DataTemplate x:Key="ArtistTemplate">
+            <Button Tag="open-artist" Style="{StaticResource FlatButton}" Height="48" HorizontalContentAlignment="Stretch"
+                    AutomationProperties.Name="{Binding Name}">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="72"/><ColumnDefinition Width="20"/></Grid.ColumnDefinitions>
+                    <Border Width="32" Height="32" CornerRadius="7" HorizontalAlignment="Left" Background="{DynamicResource SingleTile}">
+                        <ContentControl Style="{StaticResource Icon}" Content="{StaticResource ArtistIcon}" Foreground="{DynamicResource SingleGlyph}" Width="16" Height="16"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="14" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="{Binding CountLabel}" Foreground="{DynamicResource Muted}" HorizontalAlignment="Right" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                    <ContentControl Grid.Column="3" Style="{StaticResource Icon}" Content="{StaticResource RightChevron}" Foreground="{DynamicResource Quiet}" Width="13" Height="13"/>
+                </Grid>
+            </Button>
+        </DataTemplate>
+    </Window.Resources>
+    <Grid ClipToBounds="True">
+    <Image x:Name="BackdropImage" Stretch="UniformToFill" IsHitTestVisible="False" Visibility="Collapsed"/>
+    <Border x:Name="WindowFrame" Background="{DynamicResource Canvas}" BorderThickness="1" BorderBrush="{DynamicResource Line}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="42"/><RowDefinition Height="*"/><RowDefinition Height="104"/>
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="{DynamicResource Chrome}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1">
+                <Grid Margin="14,0,5,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="23" Height="23" Background="{DynamicResource Accent}" CornerRadius="6">
+                            <ContentControl Style="{StaticResource Icon}" Content="{StaticResource Music}" Foreground="{DynamicResource OnAccent}" Width="13" Height="13"/>
+                        </Border>
+                        <Button x:Name="RenamePlayer" Margin="5,0,0,0" MaxWidth="330" Height="30" Padding="4,0,7,0"
+                                Style="{StaticResource FlatButton}" shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                                ToolTip="重命名播放器" AutomationProperties.Name="重命名播放器">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="15"/></Grid.ColumnDefinitions>
+                                <TextBlock x:Name="PlayerName" Text="本地音乐" FontWeight="SemiBold" Margin="0,0,8,0"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                <ContentControl Grid.Column="1" Style="{StaticResource Icon}" Content="{StaticResource EditIcon}"
+                                                Foreground="{DynamicResource Quiet}" Width="12" Height="12"/>
+                            </Grid>
+                        </Button>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Button x:Name="MinimizeButton" Style="{StaticResource IconButton}" Width="40" Height="30" ToolTip="最小化" AutomationProperties.Name="最小化">
+                            <ContentControl Style="{StaticResource Icon}" Content="{StaticResource MinimizeIcon}" Width="15" Height="15"/>
+                        </Button>
+                        <Button x:Name="MaximizeButton" Style="{StaticResource IconButton}" Width="40" Height="30" ToolTip="最大化" AutomationProperties.Name="最大化 / 还原">
+                            <ContentControl x:Name="MaximizeGlyph" Style="{StaticResource Icon}" Content="{StaticResource MaximizeIcon}" Width="15" Height="15"/>
+                        </Button>
+                        <Button x:Name="CloseButton" Style="{StaticResource IconButton}" Width="40" Height="30" ToolTip="关闭" AutomationProperties.Name="关闭">
+                            <ContentControl Style="{StaticResource Icon}" Content="{StaticResource CloseIcon}" Width="15" Height="15"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="187"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
+                    <Grid Margin="14,25,14,14">
+                        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Margin="0,0,0,8">
+                        <StackPanel>
+                            <TextBlock Text="媒体库" Foreground="{DynamicResource Quiet}" FontSize="11" FontWeight="Bold" Margin="12,0,0,9"/>
+                            <Button x:Name="AllNav" Style="{StaticResource NavButton}" Tag="All">
+                                <StackPanel Orientation="Horizontal"><ContentControl Style="{StaticResource Icon}" Content="{StaticResource LibraryIcon}" Margin="0,0,10,0"/><TextBlock Text="全部音乐" VerticalAlignment="Center"/></StackPanel>
+                            </Button>
+                            <Button x:Name="SinglesNav" Style="{StaticResource NavButton}" Tag="Singles">
+                                <StackPanel Orientation="Horizontal"><ContentControl Style="{StaticResource Icon}" Content="{StaticResource Music}" Margin="0,0,10,0"/><TextBlock Text="单曲" VerticalAlignment="Center"/></StackPanel>
+                            </Button>
+                            <Button x:Name="ArtistsNav" Style="{StaticResource NavButton}" Tag="Artists" Margin="15,0,0,3" Height="34"
+                                    AutomationProperties.Name="单曲歌手">
+                                <StackPanel Orientation="Horizontal"><ContentControl Style="{StaticResource Icon}" Content="{StaticResource ArtistIcon}" Width="15" Height="15" Margin="0,0,10,0"/><TextBlock Text="歌手" VerticalAlignment="Center"/></StackPanel>
+                            </Button>
+                            <Button x:Name="CollectionsNav" Style="{StaticResource NavButton}" Tag="Collections">
+                                <StackPanel Orientation="Horizontal"><ContentControl Style="{StaticResource Icon}" Content="{StaticResource Album}" Margin="0,0,10,0"/><TextBlock Text="歌手合集" VerticalAlignment="Center"/></StackPanel>
+                            </Button>
+                            <Button x:Name="FavoritesNav" Style="{StaticResource NavButton}" Tag="Favorites">
+                                <StackPanel Orientation="Horizontal"><ContentControl Style="{StaticResource Icon}" Content="{StaticResource Heart}" Margin="0,0,10,0"/><TextBlock Text="收藏" VerticalAlignment="Center"/></StackPanel>
+                            </Button>
+                            <Button x:Name="NowPlayingNav" Style="{StaticResource NavButton}" Margin="0,12,0,0" AutomationProperties.Name="正在播放">
+                                <StackPanel Orientation="Horizontal"><ContentControl Style="{StaticResource Icon}" Content="{StaticResource NowPlayingIcon}" Margin="0,0,10,0"/><TextBlock Text="正在播放" VerticalAlignment="Center"/></StackPanel>
+                            </Button>
+                        </StackPanel>
+                        </ScrollViewer>
+                        <StackPanel Grid.Row="1" Margin="4,0,4,0">
+                            <DockPanel Margin="2,0,2,6">
+                                <Button x:Name="BackgroundButton" DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="背景"
+                                        Foreground="{DynamicResource Muted}" BorderBrush="{DynamicResource Line}" Height="24" Padding="8,0"
+                                        ToolTip="选图、裁剪和背景虚化" AutomationProperties.Name="背景设置"/>
+                                <TextBlock Text="主题" Foreground="{DynamicResource Quiet}" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <Border Background="{DynamicResource SearchSurface}" BorderBrush="{DynamicResource Line}" BorderThickness="1"
+                                    CornerRadius="8" Padding="3" Margin="0,0,15,14">
+                                <UniformGrid Columns="2">
+                                    <RadioButton x:Name="LightTheme" GroupName="PlayerTheme" Style="{StaticResource ThemeChoice}"
+                                                 ToolTip="暖白极简" AutomationProperties.Name="浅色主题">
+                                        <StackPanel Orientation="Horizontal">
+                                            <ContentControl Style="{StaticResource Icon}" Content="{StaticResource Sun}" Width="13" Height="13" Margin="0,0,4,0"/>
+                                            <TextBlock Text="浅色" FontSize="12" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </RadioButton>
+                                    <RadioButton x:Name="DarkTheme" GroupName="PlayerTheme" Style="{StaticResource ThemeChoice}"
+                                                 ToolTip="暗夜红" AutomationProperties.Name="深色主题">
+                                        <StackPanel Orientation="Horizontal">
+                                            <ContentControl Style="{StaticResource Icon}" Content="{StaticResource Moon}" Width="13" Height="13" Margin="0,0,4,0"/>
+                                            <TextBlock Text="深色" FontSize="12" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </RadioButton>
+                                </UniformGrid>
+                            </Border>
+                            <Border Height="1" Background="{DynamicResource Line}" Margin="0,0,0,12"/>
+                            <Button x:Name="FolderButton" Style="{StaticResource FlatButton}" Height="31" Padding="7,0"
+                                    BorderBrush="{DynamicResource Line}" Foreground="{DynamicResource Muted}"
+                                    HorizontalContentAlignment="Stretch" AutomationProperties.Name="切换媒体文件夹">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="19"/><ColumnDefinition Width="*"/><ColumnDefinition Width="14"/></Grid.ColumnDefinitions>
+                                    <ContentControl Style="{StaticResource Icon}" Content="{StaticResource FolderIcon}" Width="14" Height="14" HorizontalAlignment="Left"/>
+                                    <TextBlock x:Name="FolderName" Grid.Column="1" TextTrimming="CharacterEllipsis" FontSize="12" VerticalAlignment="Center"/>
+                                    <ContentControl Grid.Column="2" Style="{StaticResource Icon}" Content="{StaticResource FolderChevron}" Width="12" Height="12"/>
+                                </Grid>
+                            </Button>
+                            <TextBlock x:Name="LibraryTotal" Foreground="{DynamicResource Quiet}" FontSize="11" Margin="2,6,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Grid x:Name="LibraryViewPanel" Grid.Column="1" Margin="25,22,25,12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="36"/>
+                        <RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid Margin="0,0,0,17">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock x:Name="PageHeading" Text="全部音乐" FontSize="30" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="PageCount" Foreground="{DynamicResource Muted}" Margin="1,5,0,0" FontSize="12"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Background="{DynamicResource SearchSurface}" BorderBrush="{DynamicResource Line}" BorderThickness="1"
+                                VerticalAlignment="Top" Height="35" Width="214" Margin="12,4,0,0" CornerRadius="8">
+                            <Grid Margin="10,0,8,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="19"/><ColumnDefinition Width="*"/><ColumnDefinition Width="26"/></Grid.ColumnDefinitions>
+                                <ContentControl Style="{StaticResource Icon}" Content="{StaticResource SearchIcon}" Foreground="{DynamicResource Quiet}" Width="15" Height="15"/>
+                                <TextBlock x:Name="SearchHint" Grid.Column="1" Text="歌名、歌手或拼音首字母" Foreground="{DynamicResource Quiet}" VerticalAlignment="Center"
+                                           Margin="4,0,0,0" FontSize="12" IsHitTestVisible="False"/>
+                                <TextBox x:Name="SearchBox" Grid.Column="1" Padding="4,0,0,0" Background="Transparent" BorderThickness="0"
+                                         Foreground="{DynamicResource Text}" CaretBrush="{DynamicResource Accent}" VerticalContentAlignment="Center"
+                                         AutomationProperties.Name="搜索歌名、歌手或拼音首字母"/>
+                                <Button x:Name="ClearSearch" Grid.Column="2" Style="{StaticResource IconButton}" Width="24" Height="25" Visibility="Collapsed"
+                                        ToolTip="清除搜索" AutomationProperties.Name="清除搜索">
+                                    <ContentControl Style="{StaticResource Icon}" Content="{StaticResource CloseIcon}" Width="13" Height="13"/>
+                                </Button>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                    <Grid Grid.Row="1" Margin="0,0,0,13">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+                        <Button x:Name="BackToArtists" Style="{StaticResource FlatButton}" Foreground="{DynamicResource Muted}" BorderBrush="{DynamicResource Line}"
+                                Height="35" Margin="0,0,8,0" Visibility="Collapsed" AutomationProperties.Name="返回歌手目录">
+                            <StackPanel Orientation="Horizontal">
+                                <ContentControl Style="{StaticResource Icon}" Content="{StaticResource BackIcon}" Width="14" Height="14" Margin="0,0,5,0"/>
+                                <TextBlock Text="歌手" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="PlayAll" Style="{StaticResource PrimaryButton}" Height="35" AutomationProperties.Name="播放列表">
+                            <StackPanel Orientation="Horizontal">
+                                <ContentControl Style="{StaticResource SolidIcon}" Content="{StaticResource PlayIcon}" Width="15" Height="15" Margin="0,0,7,0"/>
+                                <TextBlock Text="播放列表" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="RefreshLibrary" Style="{StaticResource IconButton}" Margin="8,0,0,0" BorderBrush="{DynamicResource Line}"
+                                ToolTip="重新扫描文件夹" AutomationProperties.Name="重新扫描文件夹">
+                            <ContentControl Style="{StaticResource Icon}" Content="{StaticResource RefreshIcon}" Width="16" Height="16"/>
+                        </Button>
+                        </StackPanel>
+                        <WrapPanel x:Name="AlphabetPanel" Grid.Column="1" Margin="10,2,0,0" VerticalAlignment="Center" AutomationProperties.Name="首字母筛选"/>
+                    </Grid>
+                    <Border x:Name="TrackHeader" Grid.Row="2" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Margin="0,0,8,1">
+                        <Grid Margin="12,0,10,0" TextElement.Foreground="{DynamicResource Quiet}" TextElement.FontSize="11">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="32"/><ColumnDefinition Width="*"/><ColumnDefinition x:Name="ArtistColumn" Width="154"/>
+                                <ColumnDefinition x:Name="CategoryColumn" Width="100"/>
+                                <ColumnDefinition Width="55"/><ColumnDefinition Width="68"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="#" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="歌曲" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="2" Text="歌手" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="CategoryHeading" Grid.Column="3" Text="分类" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="4" Text="时长" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                        </Grid>
+                    </Border>
+                    <Border x:Name="ArtistHeader" Grid.Row="2" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1"
+                            Visibility="Collapsed" Margin="0,0,8,1">
+                        <DockPanel Margin="54,0,38,0" TextElement.Foreground="{DynamicResource Quiet}" TextElement.FontSize="11">
+                            <TextBlock DockPanel.Dock="Right" Text="单曲" VerticalAlignment="Center"/>
+                            <TextBlock Text="歌手" VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </Border>
+                    <ListBox x:Name="TrackList" Grid.Row="3" Background="Transparent" BorderThickness="0" Padding="0,3,0,0"
+                             ItemTemplate="{StaticResource TrackTemplate}" ItemContainerStyle="{StaticResource ListRow}"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible"
+                             VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling"
+                             AutomationProperties.Name="歌曲列表"/>
+                    <ListBox x:Name="ArtistList" Grid.Row="3" Background="Transparent" BorderThickness="0" Padding="0,3,0,0" Visibility="Collapsed"
+                             ItemTemplate="{StaticResource ArtistTemplate}" ItemContainerStyle="{StaticResource ListRow}"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible"
+                             VirtualizingStackPanel.VirtualizationMode="Recycling" AutomationProperties.Name="歌手目录"/>
+                    <StackPanel x:Name="EmptyState" Grid.Row="3" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed">
+                        <ContentControl Style="{StaticResource Icon}" Content="{StaticResource Music}" Foreground="{DynamicResource Quiet}" Width="30" Height="30" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="EmptyText" FontSize="13" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock x:Name="Status" Grid.Row="4" Margin="3,7,0,0" Foreground="{DynamicResource Muted}" Visibility="Collapsed" TextWrapping="Wrap"/>
+                </Grid>
+                <Grid x:Name="NowPlayingPanel" Grid.Column="1" Margin="24,17,24,16" Visibility="Collapsed">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,12,0">
+                            <TextBlock x:Name="StageTitle" FontSize="24" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="StageDetail" Foreground="{DynamicResource Muted}" FontSize="12" Margin="1,4,0,0"
+                                       TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="FullscreenButton" Style="{StaticResource FlatButton}" Foreground="{DynamicResource Muted}"
+                                BorderBrush="{DynamicResource Line}" Height="33" Margin="0,0,8,0" ToolTip="全屏（F11）" AutomationProperties.Name="全屏">
+                            <StackPanel Orientation="Horizontal">
+                                <ContentControl Style="{StaticResource Icon}" Content="{StaticResource FullscreenIcon}" Width="15" Height="15" Margin="0,0,6,0"/>
+                                <TextBlock Text="全屏" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BackToLibrary" Style="{StaticResource FlatButton}" Foreground="{DynamicResource Muted}"
+                                BorderBrush="{DynamicResource Line}" Height="33" VerticalAlignment="Center" AutomationProperties.Name="返回媒体库">
+                            <StackPanel Orientation="Horizontal">
+                                <ContentControl Style="{StaticResource Icon}" Content="{StaticResource BackIcon}" Width="15" Height="15" Margin="0,0,6,0"/>
+                                <TextBlock Text="媒体库" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        </StackPanel>
+                    </Grid>
+                    <Grid x:Name="StageSlot" Grid.Row="1">
+                    <Border x:Name="PlaybackStage" Background="{DynamicResource Stage}" BorderBrush="{DynamicResource Line}" BorderThickness="1"
+                            CornerRadius="10" ClipToBounds="True" Padding="1">
+                        <Grid>
+                            <Border x:Name="VinylSurface" Visibility="Collapsed" MaxWidth="500" Margin="12,4" AutomationProperties.Name="旋转唱片"/>
+                            <Border x:Name="VideoMatte" Background="#080809" Visibility="Collapsed" CornerRadius="8" ClipToBounds="True">
+                                <Image x:Name="VideoImage" Stretch="Uniform" AutomationProperties.Name="视频画面"/>
+                            </Border>
+                            <TextBlock x:Name="StageMessage" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource Muted}" TextAlignment="Center" TextWrapping="Wrap" Margin="14"/>
+                        </Grid>
+                    </Border>
+                    </Grid>
+                    <TextBlock x:Name="StageStatus" Grid.Row="2" Margin="3,7,0,0" Foreground="{DynamicResource Muted}"
+                               Visibility="Collapsed" TextWrapping="Wrap"/>
+                </Grid>
+                <Border x:Name="SidePane" Grid.Column="2" Background="{DynamicResource Panel}" Width="278"
+                        BorderBrush="{DynamicResource Line}" BorderThickness="1,0,0,0" Visibility="Collapsed">
+                    <Grid Margin="16,15,16,12">
+                        <Grid.RowDefinitions><RowDefinition Height="39"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <DockPanel LastChildFill="True">
+                            <Button x:Name="ClosePane" DockPanel.Dock="Right" Style="{StaticResource IconButton}" Height="27" Width="27"
+                                    VerticalAlignment="Center" ToolTip="收起面板" AutomationProperties.Name="收起面板">
+                                <ContentControl Style="{StaticResource Icon}" Content="{StaticResource CloseIcon}" Width="14" Height="14"/>
+                            </Button>
+                            <TextBlock x:Name="PaneTitle" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <TextBlock x:Name="PaneNote" Grid.Row="1" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="0,8,0,9" FontSize="12"/>
+                        <ListBox x:Name="LyricsList" Grid.Row="2" Background="Transparent" BorderThickness="0"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemContainerStyle="{StaticResource ListRow}"
+                                 AutomationProperties.Name="歌词">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock x:Name="LyricText" Text="{Binding Text}" TextWrapping="Wrap" Padding="7,8"
+                                               Foreground="{DynamicResource Muted}" FontSize="14"/>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                            <Setter TargetName="LyricText" Property="Foreground" Value="{DynamicResource AccentText}"/>
+                                            <Setter TargetName="LyricText" Property="FontWeight" Value="SemiBold"/>
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <ListBox x:Name="QueueList" Grid.Row="2" Background="Transparent" BorderThickness="0" Visibility="Collapsed"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemContainerStyle="{StaticResource ListRow}"
+                                 AutomationProperties.Name="待播放歌曲">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="7,5,1,5">
+                                        <Button DockPanel.Dock="Right" Tag="remove" Style="{StaticResource IconButton}" Width="24" Height="28"
+                                                Visibility="{Binding RemoveVisibility}" ToolTip="从待播队列移除" AutomationProperties.Name="从待播队列移除">
+                                            <ContentControl Style="{StaticResource Icon}" Content="{StaticResource CloseIcon}" Width="13" Height="13"/>
+                                        </Button>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Title}" Foreground="{DynamicResource Text}" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding Kind}" Foreground="{DynamicResource Quiet}" FontSize="11" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+            </Grid>
+            <Grid x:Name="TransportSlot" Grid.Row="2">
+            <Border x:Name="PlaybackBar" Background="{DynamicResource Transport}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0">
+                <Grid Margin="17,0">
+                    <Grid.RowDefinitions><RowDefinition Height="39"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="1.02*"/><ColumnDefinition Width="1.6*"/><ColumnDefinition Width="1.03*"/></Grid.ColumnDefinitions>
+                    <Grid Grid.ColumnSpan="3" Margin="0,5,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/><ColumnDefinition Width="53"/><ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="53"/><ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="Back30" Style="{StaticResource JumpButton}" Content="−30 秒" ToolTip="后退 30 秒" AutomationProperties.Name="后退 30 秒"/>
+                            <Button x:Name="Back15" Style="{StaticResource JumpButton}" Content="−15 秒" ToolTip="后退 15 秒" AutomationProperties.Name="后退 15 秒" Margin="5,0,0,0"/>
+                        </StackPanel>
+                        <TextBlock x:Name="Elapsed" Grid.Column="1" Text="0:00" Foreground="{DynamicResource Muted}" FontFamily="Segoe UI" FontSize="12"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                        <Slider x:Name="SeekSlider" Grid.Column="2" Style="{StaticResource DarkSlider}" Maximum="1" SmallChange="5" LargeChange="15"
+                                VerticalAlignment="Center" AutomationProperties.Name="播放进度"/>
+                        <TextBlock x:Name="Duration" Grid.Column="3" Text="0:00" Foreground="{DynamicResource Muted}" FontFamily="Segoe UI" FontSize="12"
+                                   VerticalAlignment="Center" Margin="9,0,0,0"/>
+                        <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="Forward15" Style="{StaticResource JumpButton}" Content="+15 秒" ToolTip="前进 15 秒" AutomationProperties.Name="前进 15 秒"/>
+                            <Button x:Name="Forward30" Style="{StaticResource JumpButton}" Content="+30 秒" ToolTip="前进 30 秒" AutomationProperties.Name="前进 30 秒" Margin="5,0,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                    <Grid Grid.Row="1" VerticalAlignment="Center" Margin="0,0,17,3">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="51"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border x:Name="CurrentTile" Width="49" Height="49" CornerRadius="10" Background="{DynamicResource SingleTile}">
+                            <ContentControl x:Name="CurrentGlyph" Content="{StaticResource Music}" Style="{StaticResource Icon}" Foreground="{DynamicResource SingleGlyph}" Width="22" Height="22"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="11,0,0,0">
+                            <TextBlock x:Name="CurrentTitle" Text="尚未播放" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="CurrentDetail" Text="从音乐库选一首歌" Foreground="{DynamicResource Muted}" FontSize="11" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,3">
+                            <Button x:Name="ModeButton" Style="{StaticResource IconButton}" Margin="0,0,6,0" ToolTip="顺序播放" AutomationProperties.Name="播放模式">
+                                <ContentControl x:Name="ModeGlyph" Style="{StaticResource Icon}" Content="{StaticResource Sequence}"/>
+                            </Button>
+                            <Button x:Name="PreviousButton" Style="{StaticResource IconButton}" ToolTip="上一首" AutomationProperties.Name="上一首">
+                                <ContentControl Style="{StaticResource SolidIcon}" Content="{StaticResource Previous}"/>
+                            </Button>
+                            <Button x:Name="MainPlay" Style="{StaticResource TransportPlay}" Margin="10,0" ToolTip="播放" AutomationProperties.Name="播放">
+                                <ContentControl x:Name="MainGlyph" Style="{StaticResource SolidIcon}" Content="{StaticResource PlayIcon}" Width="20" Height="20"/>
+                            </Button>
+                            <Button x:Name="NextButton" Style="{StaticResource IconButton}" ToolTip="下一首" AutomationProperties.Name="下一首">
+                                <ContentControl Style="{StaticResource SolidIcon}" Content="{StaticResource Next}"/>
+                            </Button>
+                            <Button x:Name="FavoriteCurrent" Style="{StaticResource IconButton}" Margin="6,0,0,0" ToolTip="收藏当前歌曲" AutomationProperties.Name="收藏当前歌曲">
+                                <ContentControl Style="{StaticResource Icon}" Content="{StaticResource Heart}" Width="17" Height="17"/>
+                            </Button>
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="3,0,0,3">
+                        <Button x:Name="SpeedButton" Style="{StaticResource JumpButton}" Content="1.0×" Width="48" Margin="0,0,6,0"
+                                ToolTip="倍速" AutomationProperties.Name="倍速"/>
+                        <Popup x:Name="SpeedPopup" Placement="Top" PlacementTarget="{Binding ElementName=SpeedButton}"
+                               VerticalOffset="-7" AllowsTransparency="True" StaysOpen="False">
+                            <Border Background="{DynamicResource Elevated}" BorderBrush="{DynamicResource Line}" BorderThickness="1"
+                                    CornerRadius="9" Width="224" Padding="12">
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,9">
+                                        <TextBlock x:Name="SpeedValue" DockPanel.Dock="Right" Text="1.0×"
+                                                   Foreground="{DynamicResource AccentText}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="播放倍速" Foreground="{DynamicResource Text}" FontWeight="SemiBold"/>
+                                    </DockPanel>
+                                    <Slider x:Name="SpeedSlider" Style="{StaticResource DarkSlider}" Minimum=".5" Maximum="3" Value="1"
+                                            SmallChange=".05" LargeChange=".25" TickFrequency=".05" IsSnapToTickEnabled="True"
+                                            AutomationProperties.Name="播放倍速从 0.5 到 3.0"/>
+                                    <DockPanel Margin="0,6,0,6" TextElement.Foreground="{DynamicResource Muted}">
+                                        <TextBlock DockPanel.Dock="Right" Text="3.0×"/>
+                                        <TextBlock Text="0.5×"/>
+                                    </DockPanel>
+                                    <Button x:Name="ResetSpeed" Style="{StaticResource FlatButton}" Content="恢复 1.0×" Height="28"
+                                            HorizontalAlignment="Right" AutomationProperties.Name="恢复正常倍速"/>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                        <Button x:Name="LyricsButton" Style="{StaticResource IconButton}" ToolTip="歌词" AutomationProperties.Name="歌词">
+                            <ContentControl Style="{StaticResource Icon}" Content="{StaticResource LyricIcon}"/>
+                        </Button>
+                        <Button x:Name="QueueButton" Style="{StaticResource IconButton}" Margin="1,0,7,0" ToolTip="播放队列" AutomationProperties.Name="播放队列">
+                            <ContentControl Style="{StaticResource Icon}" Content="{StaticResource QueueIcon}"/>
+                        </Button>
+                        <Button x:Name="MuteButton" Style="{StaticResource IconButton}" Width="29" ToolTip="静音 / 恢复音量" AutomationProperties.Name="静音 / 恢复音量">
+                            <ContentControl x:Name="VolumeGlyph" Style="{StaticResource Icon}" Content="{StaticResource Speaker}" Width="17" Height="17"/>
+                        </Button>
+                        <Slider x:Name="VolumeSlider" Style="{StaticResource DarkSlider}" Width="71" Value=".7" Minimum="0" Maximum="1"
+                                SmallChange=".05" LargeChange=".1" VerticalAlignment="Center" AutomationProperties.Name="音量"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            </Grid>
+        </Grid>
+    </Border>
+    </Grid>
+</Window>
